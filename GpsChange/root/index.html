@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Yandex Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body, #map { height:100%; margin:0; padding:0; }
+  </style>
+  <!-- ВСТАВЬТЕ СВОЙ КЛЮЧ: -->
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=7b77450f-650e-48be-8575-b34f1e882cef&lang=ru_RU"></script>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    ymaps.ready(init);
+    function init() {
+      const map = new ymaps.Map('map', {
+        center: [55.751244, 37.618423],
+        zoom: 9,
+        controls: ['zoomControl','geolocationControl','searchControl']
+      });
+
+      let placemark = null;
+
+      map.events.add('click', function (e) {
+        const coords = e.get('coords'); // [lat, lon]
+        if (!placemark) {
+          placemark = new ymaps.Placemark(coords, {}, { preset: 'islands#redIcon' });
+          map.geoObjects.add(placemark);
+        } else {
+          placemark.geometry.setCoordinates(coords);
+        }
+
+        const payload = JSON.stringify({ lat: coords[0], lon: coords[1] });
+        if (window.chrome && window.chrome.webview) {
+          window.chrome.webview.postMessage(payload);
+        } else {
+          console.log('coords', payload);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
