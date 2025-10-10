@@ -1,0 +1,13 @@
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\ParkovkaGame.exe
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\Assets\cars\empty.png
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\Assets\cars\green.png
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\Assets\cars\red.png
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\Assets\cars\white.png
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\Assets\cars\yellow.png
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\Assets\backgrounds\beton.png
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\Assets\backgrounds\grass.png
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\Assets\backgrounds\sand.png
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\ParkovkaGame.dll
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\ParkovkaGame.deps.json
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\ParkovkaGame.runtimeconfig.json
+C:\Users\k3nnyx\Desktop\C#\ParkovkaGame\bin\Release\net9.0-windows\win-x64\publish\ParkovkaGame.pdb

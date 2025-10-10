@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ParkovkaGame")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a1a2093cee90b066097404addc57ef05690f2759")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+41e5333a1269e1e437991f950bdee8a6429125af")]
 [assembly: System.Reflection.AssemblyProductAttribute("ParkovkaGame")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ParkovkaGame")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

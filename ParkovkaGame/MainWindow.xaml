@@ -1,12 +1,112 @@
 ﻿<Window x:Class="ParkovkaGame.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ParkovkaGame"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="ParkovkaGame" Height="680" Width="980" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
 
+    <!-- Панель управления -->
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+      <TextBlock Text="Сложность:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+      <ComboBox x:Name="DifficultyBox" Width="140" SelectedIndex="1">
+        <ComboBoxItem Tag="Easy"   Content="Easy"/>
+        <ComboBoxItem Tag="Medium" Content="Medium"/>
+        <ComboBoxItem Tag="Hard"   Content="Hard"/>
+      </ComboBox>
+      <Button x:Name="StartNextBtn" Content="Новый раунд" Width="140" Margin="12,0,0,0" Click="StartNextBtn_Click"/>
+      <Separator Width="16" />
+      <TextBlock Text="Ответ:" VerticalAlignment="Center"/>
+      <TextBox x:Name="AnswerBox" Width="100" Margin="6,0,0,0" PreviewTextInput="AnswerBox_PreviewTextInput"/>
+      <Button x:Name="SubmitBtn" Content="Ответить" Width="110" Margin="8,0,0,0" Click="SubmitBtn_Click"/>
+      <Separator Width="16" />
+      <Button Content="Сбросить статистику" Click="ResetStatsBtn_Click"/>
+    </StackPanel>
+
+    <!-- Инфо и таймер -->
+    <Grid Grid.Row="1" Margin="0,0,0,8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+        <ColumnDefinition Width="280"/>
+      </Grid.ColumnDefinitions>
+
+      <StackPanel>
+        <TextBlock x:Name="LocationText" FontSize="16" FontWeight="Bold"/>
+        <TextBlock x:Name="QuestionText" FontSize="16" Margin="0,4,0,0"/>
+      </StackPanel>
+
+      <StackPanel Grid.Column="1">
+        <TextBlock Text="Оставшееся время" HorizontalAlignment="Right"/>
+        <ProgressBar x:Name="TimerBar" Height="16" Minimum="0" Maximum="100" Value="0" Margin="0,4,0,0"/>
+        <TextBlock x:Name="TimerText" HorizontalAlignment="Right" />
+      </StackPanel>
     </Grid>
+
+    <!-- Поле -->
+    <Grid Grid.Row="2" RenderOptions.BitmapScalingMode="HighQuality">
+      <Grid.Background>
+        <ImageBrush x:Name="BgBrush" Stretch="UniformToFill"/>
+      </Grid.Background>
+
+      <!-- Масштабируем содержимое вниз при нехватке места -->
+      <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+        <Grid Width="1400" Height="800">
+          <!-- Внешний периметр 5px -->
+          <Border BorderBrush="White" BorderThickness="5" CornerRadius="0"
+                  Padding="2.5" 
+                  SnapsToDevicePixels="True">
+            <ItemsControl x:Name="BoardItems" SnapsToDevicePixels="True">
+
+              <!-- ВАЖНО: растягиваем контейнер элемента на всю ячейку UniformGrid -->
+              <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                  <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                  <Setter Property="VerticalAlignment" Value="Stretch"/>
+                  <Setter Property="Margin" Value="0"/>
+                </Style>
+              </ItemsControl.ItemContainerStyle>
+
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid x:Name="BoardGrid" Rows="0"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+
+              <!-- Плитка заполняет всю ячейку; минус-половина толщины — склейка границ -->
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="Transparent"
+                          BorderBrush="White"
+                          BorderThickness="5"
+                          CornerRadius="0"
+                          Margin="-2.5"
+                          Padding="8"
+                          SnapsToDevicePixels="True">
+                    <Image Source="{Binding Image}"
+                           Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <Image.LayoutTransform>
+                        <RotateTransform Angle="-90"/>
+                      </Image.LayoutTransform>
+                    </Image>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+        </Grid>
+      </Viewbox>
+    </Grid>
+
+    <!-- Статистика -->
+    <DockPanel Grid.Row="3" Margin="0,8,0,0">
+      <TextBlock x:Name="StatsText" FontSize="14" />
+    </DockPanel>
+  </Grid>
 </Window>
